@@ -58,8 +58,10 @@ if [ "$makefile" = cmake ]; then
     -DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=ONLY \
     -DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=ONLY \
     -DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=ONLY \
-    -DCMAKE_C_FLAGS="$flags" -DCMAKE_CXX_FLAGS="$flags" \
-    -DCMAKE_SHARED_LINKER_FLAGS="$ldflags -static-libstdc++ -static-libgcc" \
+    -DCMAKE_C_FLAGS="--sysroot=$TIZEN_SYSROOT $flags" \
+    -DCMAKE_CXX_FLAGS="--sysroot=$TIZEN_SYSROOT $flags" \
+    -DCMAKE_SHARED_LINKER_FLAGS="--sysroot=$TIZEN_SYSROOT $ldflags -static-libstdc++ -static-libgcc" \
+    -DCMAKE_EXE_LINKER_FLAGS="--sysroot=$TIZEN_SYSROOT $ldflags" \
     $extra
   cmake --build build -j"$(nproc)"
 else

@@ -20,6 +20,7 @@ FILES = [
     "tizen/tizen_egl.c",
     "tizen/tizen_egl.h",
     "tizen/exports.map",
+    "tizen/glibc_compat.h",
     "gfx/drivers_context/tizen_ctx.c",
     "input/drivers/tizen_input.c",
     "input/drivers_joypad/tizen_joypad.c",

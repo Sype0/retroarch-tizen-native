@@ -2,6 +2,8 @@
 #ifndef TIZEN_COMPAT_H
 #define TIZEN_COMPAT_H
 
+#include "../../native/tizen/glibc_compat.h"
+
 /* The Tizen 6.0 rootstrap's kernel headers predate these ARM32 AT_HWCAP2
  * bits, which LZMA/7-Zip's CpuArch.c uses. Values from linux
  * arch/arm/include/uapi/asm/hwcap.h. */

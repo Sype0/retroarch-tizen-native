@@ -151,7 +151,7 @@ LINK := $(CXX)
 DEF_FLAGS += -ffunction-sections -fdata-sections -fno-strict-aliasing
 DEF_FLAGS += -I. -Ideps -Ideps/stb -Ilibretro-common/include -MMD
 DEF_FLAGS += -Wall -Wno-unused-variable -Wno-unused-function
-DEF_FLAGS += -DTIZEN=1 -D__TIZEN__=1
+DEF_FLAGS += -DTIZEN=1 -D__TIZEN__=1 -include tizen/glibc_compat.h
 
 CFLAGS   := $(ARCHFLAGS)
 CXXFLAGS := $(ARCHFLAGS) -fno-exceptions -fno-rtti -std=c++11 -D__STDC_CONSTANT_MACROS
