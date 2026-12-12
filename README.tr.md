@@ -5,8 +5,7 @@
 > asistanı tarafından yazıldı.
 
 > [!WARNING]
-> **Erken sürüm, gerçek TV'de denenmedi.** CI'da her şey derleniyor ama henüz bir TV'de
-> çalıştırılmadı. Kendi TV'nizde ne olduğunu (model, yıl, Tizen sürümü) issue olarak bildirin.
+> Kendi TV'nizde ne olduğunu (model, yıl, Tizen sürümü) issue olarak bildirin.
 
 [English](README.md) · **Türkçe**
 
