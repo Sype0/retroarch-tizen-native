@@ -5,7 +5,6 @@
 > by an AI assistant.
 
 > [!WARNING]
-> **Early, untested on real TVs.** Everything builds in CI, but nobody has run it on a TV yet.
 > Please report what happens on yours (model, year, Tizen version) in the issues.
 
 **English** · [Türkçe](README.tr.md)
