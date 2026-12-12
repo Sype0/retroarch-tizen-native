@@ -147,13 +147,28 @@ jobs:
           for z in assets info; do
             curl -fsSL --retry 3 -o "/tmp/dl/$z.zip" "$ASSETS/$z.zip"
           done
-          # menu themes, fonts and sounds; skip other platforms' extras
-          unzip -q /tmp/dl/assets.zip -d app/res/assets \
-            -x 'ctr/*' 'nxrgui/*' 'switch/*' 'wallpapers/*' 'devtools/*' 'src/*' 'scripts/*' 'Automatic/*'
+          # Menu themes, fonts and sounds go in as one zip that the app unpacks
+          # into its data folder on first start: thousands of loose files with
+          # spaces in their names make the package slow to install and break
+          # Tizen's signature check. Only the default XMB theme is included;
+          # the others come from Online Updater -> Update Assets.
+          mkdir -p /tmp/assets
+          unzip -q /tmp/dl/assets.zip -d /tmp/assets \
+            'xmb/monochrome/*' 'ozone/*' 'rgui/*' 'glui/*' 'pkg/*' 'sounds/*' \
+            -x 'pkg/wiiu/*'
+          (cd /tmp/assets && zip -qr9 "$GITHUB_WORKSPACE/app/res/assets.zip" .)
+          echo "${{ steps.ver.outputs.version }}-${GITHUB_RUN_NUMBER}" > app/res/assets.version
           unzip -q /tmp/dl/info.zip -d app/res/info
           mkdir -p app/res/autoconfig/tizen
           cp native/autoconfig/*.cfg app/res/autoconfig/tizen/
           du -sh app/res/*
+          # Tizen's signature check rejects file names it would have to escape.
+          bad=$(cd app && find res lib -type f | grep -vE '^[A-Za-z0-9._/+-]+$' || true)
+          if [ -n "$bad" ]; then
+            echo "::error::file names Tizen's package signature cannot handle:"
+            echo "$bad" | head -20
+            exit 1
+          fi
 
       - name: Icon and manifest
         run: |

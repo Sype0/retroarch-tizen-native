@@ -1,6 +1,9 @@
 using System;
 using System.IO;
+using System.IO.Compression;
 using System.Runtime.InteropServices;
+using System.Threading;
+using System.Threading.Tasks;
 using Tizen;
 using Tizen.Applications;
 
@@ -69,6 +72,22 @@ namespace RetroArchTizen
                 Exit();
             };
 
+            // Unpacking the menu assets takes a few seconds on the first start:
+            // do it off the main thread, then start RetroArch back on it.
+            var ui = SynchronizationContext.Current;
+            Task.Run(() => PrepareAssets(res, data)).ContinueWith(t =>
+            {
+                if (t.Exception != null)
+                    Log.Error(Tag, "assets: " + t.Exception.GetBaseException());
+                if (ui != null)
+                    ui.Post(_ => Start(data, res, lib), null);
+                else
+                    Start(data, res, lib);
+            });
+        }
+
+        private void Start(string data, string res, string lib)
+        {
             int ret = ra_tizen_start(data, res, lib, null, null, _onExit);
             if (ret != 0)
             {
@@ -77,6 +96,33 @@ namespace RetroArchTizen
                 return;
             }
             _started = true;
+        }
+
+        /// <summary>
+        /// Unpacks res/assets.zip (menu themes, fonts, sounds) into data/assets
+        /// when this package's assets are not there yet. They are shipped as one
+        /// zip because thousands of loose files with spaces in their names make
+        /// installs slow and break Tizen's package signature check.
+        /// </summary>
+        private static void PrepareAssets(string res, string data)
+        {
+            string zip = Path.Combine(res, "assets.zip");
+            string stampFile = Path.Combine(res, "assets.version");
+            if (!File.Exists(zip))
+                return;
+
+            string stamp = File.Exists(stampFile) ? File.ReadAllText(stampFile).Trim() : "?";
+            string dest = Path.Combine(data, "assets");
+            string mine = Path.Combine(dest, ".tizen-assets-version");
+            if (File.Exists(mine) && File.ReadAllText(mine).Trim() == stamp)
+                return;
+
+            Log.Info(Tag, "unpacking assets " + stamp);
+            if (Directory.Exists(dest))
+                Directory.Delete(dest, true);
+            ZipFile.ExtractToDirectory(zip, dest);
+            File.WriteAllText(mine, stamp);
+            Log.Info(Tag, "assets ready");
         }
 
         protected override void OnPause()

@@ -467,7 +467,8 @@ static bool write_tizen_config(void)
    fprintf(f, "video_windowed_fullscreen = \"true\"\n");
    fprintf(f, "libretro_directory = \"%s/cores\"\n", l);
    fprintf(f, "libretro_info_path = \"%s/info\"\n", r);
-   fprintf(f, "assets_directory = \"%s/assets\"\n", r);
+   /* Unpacked from res/assets.zip by the C# host; writable for Update Assets. */
+   fprintf(f, "assets_directory = \"%s/assets\"\n", d);
    fprintf(f, "joypad_autoconfig_dir = \"%s/autoconfig\"\n", r);
    /* Not shipped (too big): filled by Online Updater, so they are writable. */
    fprintf(f, "video_shader_dir = \"%s/shaders\"\n", d);
