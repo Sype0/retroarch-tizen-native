@@ -1,0 +1,30 @@
+<Project Sdk="Tizen.NET.Sdk/1.1.9">
+
+  <!--
+    Thin .NET host: Samsung TVs only install third-party apps as web (.wgt)
+    or .NET (.tpk) packages, so RetroArch itself lives in lib/libretroarch.so
+    (built from native/) and this app only starts it.
+
+    lib/ and res/ are filled by the build (see .github/workflows/build.yml):
+      lib/libretroarch.so, lib/cores/*_libretro.so
+      res/assets, res/info, res/autoconfig, res/shaders, res/database ...
+  -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>tizen40</TargetFramework>
+    <AssemblyName>RetroArch</AssemblyName>
+    <RootNamespace>RetroArchTizen</RootNamespace>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(TizenAuthorPath)' != ''">
+    <AuthorPath>$(TizenAuthorPath)</AuthorPath>
+    <AuthorPass>$(TizenAuthorPass)</AuthorPass>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(TizenDistributorPath)' != ''">
+    <DistributorPath>$(TizenDistributorPath)</DistributorPath>
+    <DistributorPass>$(TizenDistributorPass)</DistributorPass>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,9 @@
+{
+   global:
+      ra_tizen_start;
+      ra_tizen_pause;
+      ra_tizen_resume;
+      ra_tizen_quit;
+   local:
+      *;
+};

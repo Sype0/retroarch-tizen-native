@@ -1,0 +1,6 @@
+app/bin/
+app/obj/
+app/lib/
+app/res/
+app/shared/
+*.tpk

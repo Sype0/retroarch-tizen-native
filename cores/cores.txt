@@ -1,0 +1,22 @@
+# Cores built from source for Tizen (armv7l softfp) by cores/build-core.sh.
+#
+# name | git repository | directory in repo | makefile | extra make arguments
+#
+# Every core is built with platform=unix and the Tizen toolchain in CC/CXX.
+fceumm           | https://github.com/libretro/libretro-fceumm.git          | .                  | Makefile.libretro |
+snes9x           | https://github.com/libretro/snes9x.git                   | libretro           | Makefile          |
+gambatte         | https://github.com/libretro/gambatte-libretro.git        | .                  | Makefile          |
+mgba             | https://github.com/libretro/mgba.git                     | .                  | Makefile.libretro |
+genesis_plus_gx  | https://github.com/libretro/Genesis-Plus-GX.git          | .                  | Makefile.libretro |
+picodrive        | https://github.com/libretro/picodrive.git                | .                  | Makefile.libretro | ARCH=arm
+pcsx_rearmed     | https://github.com/libretro/pcsx_rearmed.git             | .                  | Makefile.libretro | ARCH=arm HAVE_NEON=1 DYNAREC=ari64 BUILTIN_GPU=neon
+mednafen_pce_fast| https://github.com/libretro/beetle-pce-fast-libretro.git | .                  | Makefile          |
+mednafen_ngp     | https://github.com/libretro/beetle-ngp-libretro.git      | .                  | Makefile          |
+mednafen_wswan   | https://github.com/libretro/beetle-wswan-libretro.git    | .                  | Makefile          |
+mednafen_vb      | https://github.com/libretro/beetle-vb-libretro.git       | .                  | Makefile          |
+stella2014       | https://github.com/libretro/stella2014-libretro.git      | .                  | Makefile          |
+handy            | https://github.com/libretro/libretro-handy.git           | .                  | Makefile          |
+prboom           | https://github.com/libretro/libretro-prboom.git          | .                  | Makefile          |
+fbneo            | https://github.com/libretro/FBNeo.git                    | src/burner/libretro| Makefile          |
+mame2003_plus    | https://github.com/libretro/mame2003-plus-libretro.git   | .                  | Makefile          |
+mupen64plus_next | https://github.com/libretro/mupen64plus-libretro-nx.git  | .                  | Makefile          | GLES=1 FORCE_GLES=1 HAVE_NEON=1 WITH_DYNAREC=arm
