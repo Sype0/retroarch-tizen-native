@@ -206,7 +206,7 @@ OBJ += tizen/tizen_platform.o \
        input/drivers_joypad/tizen_joypad.o \
        audio/drivers/tizen_audio.o
 
-DEF_FLAGS += $(EFL_CFLAGS)
+DEF_FLAGS += $(INCLUDE_DIRS) $(EFL_CFLAGS)
 CFLAGS   += $(DEF_FLAGS)
 CXXFLAGS += $(DEF_FLAGS)
 

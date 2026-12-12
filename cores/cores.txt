@@ -2,11 +2,12 @@
 #
 # name | git repository | directory in repo | makefile | extra make arguments
 #
-# Every core is built with platform=unix and the Tizen toolchain in CC/CXX.
+# Every core is built with platform=unix (unless overridden) and the Tizen
+# toolchain in CC/CXX; "cmake" cores take -D options instead.
 fceumm           | https://github.com/libretro/libretro-fceumm.git          | .                  | Makefile.libretro |
 snes9x           | https://github.com/libretro/snes9x.git                   | libretro           | Makefile          |
 gambatte         | https://github.com/libretro/gambatte-libretro.git        | .                  | Makefile          |
-mgba             | https://github.com/libretro/mgba.git                     | .                  | Makefile.libretro |
+mgba             | https://github.com/libretro/mgba.git                     | .                  | cmake             | -DBUILD_LIBRETRO=ON -DBUILD_QT=OFF -DBUILD_SDL=OFF -DBUILD_GL=OFF -DBUILD_GLES2=OFF -DBUILD_GLES3=OFF -DUSE_EPOXY=OFF -DUSE_FFMPEG=OFF -DUSE_PNG=OFF -DUSE_LIBZIP=OFF -DUSE_SQLITE3=OFF -DUSE_ELF=OFF -DUSE_LUA=OFF -DUSE_EDITLINE=OFF -DUSE_DISCORD_RPC=OFF -DENABLE_SCRIPTING=OFF -DSKIP_LIBRARY=ON -DBUILD_SHARED=OFF -DBUILD_STATIC=OFF
 genesis_plus_gx  | https://github.com/libretro/Genesis-Plus-GX.git          | .                  | Makefile.libretro |
 picodrive        | https://github.com/libretro/picodrive.git                | .                  | Makefile.libretro | ARCH=arm
 pcsx_rearmed     | https://github.com/libretro/pcsx_rearmed.git             | .                  | Makefile.libretro | ARCH=arm HAVE_NEON=1 DYNAREC=ari64 BUILTIN_GPU=neon
@@ -19,4 +20,4 @@ handy            | https://github.com/libretro/libretro-handy.git           | . 
 prboom           | https://github.com/libretro/libretro-prboom.git          | .                  | Makefile          |
 fbneo            | https://github.com/libretro/FBNeo.git                    | src/burner/libretro| Makefile          |
 mame2003_plus    | https://github.com/libretro/mame2003-plus-libretro.git   | .                  | Makefile          |
-mupen64plus_next | https://github.com/libretro/mupen64plus-libretro-nx.git  | .                  | Makefile          | GLES=1 FORCE_GLES=1 HAVE_NEON=1 WITH_DYNAREC=arm
+mupen64plus_next | https://github.com/libretro/mupen64plus-libretro-nx.git  | .                  | Makefile          | platform=unix-armv-neon-softfloat GLES=1 FORCE_GLES=1
