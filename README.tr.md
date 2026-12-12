@@ -92,6 +92,19 @@ gibi değiştirebilirsiniz. Gamepad'in Guide tuşu menüyü açar. Çıkmak içi
 RetroArch, uygulamanın veri klasöründe `logs/retroarch.log` yazar; açılıştaki ilk mesajlar aynı
 yerde `stderr.log`'a ve dlog'a (`sdb dlog RetroArch:*`) gider.
 
+## Teşekkürler
+
+Bu bir port, yeniden yazım değil. Çalışan kodun neredeyse tamamı RetroArch ve libretro
+çekirdekleridir: [RetroArch katkıcıları](https://github.com/libretro/RetroArch/graphs/contributors)
+ve her çekirdeğin geliştiricileri. Derleme, değiştirilmemiş upstream kaynakları tüm geçmişiyle
+kullanır; bu repo yalnızca Tizen katmanını ekler.
+
+Tizen dosyaları mevcut RetroArch kodundan uyarlandı ve telif bildirimlerini korur:
+`Makefile.tizen` ← `Makefile.webos` (webOS portu: cscd98, Davey-Hughes, Ningyuan Li, pstef ve
+diğerleri), `tizen_ctx.c` ← `android_ctx.c`, `tizen_input.c` ← `linuxraw_input.c`,
+`tizen_joypad.c` ← `ps4_joypad.c` (Hans-Kristian Arntzen, Daniel De Matteis, Michael Lelli,
+CatalystG).
+
 ## Lisans
 
 RetroArch gibi GPLv3. Çekirdekler kendi lisanslarını korur.

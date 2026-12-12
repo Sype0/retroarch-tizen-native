@@ -1,5 +1,8 @@
 # RetroArch for Samsung Tizen TVs (armv7l, softfp).
 #
+# Adapted from RetroArch's Makefile.webos (the LG webOS port; main
+# contributors: cscd98, Davey-Hughes, Ningyuan Li, pstef, the libretro team).
+#
 # Builds libretroarch.so, which the C# host in app/ loads. Run from the
 # RetroArch source tree after native/apply.py has copied the port in:
 #

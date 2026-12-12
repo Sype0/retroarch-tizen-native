@@ -1,4 +1,9 @@
 /*  RetroArch for Tizen - keyboard / TV remote input driver
+ *  Copyright (C) 2010-2014 - Hans-Kristian Arntzen
+ *  Copyright (C) 2011-2019 - Daniel De Matteis
+ *  Copyright (C) 2012-2015 - Michael Lelli
+ *
+ *  Adapted from RetroArch's input/drivers/linuxraw_input.c.
  *
  *  RetroArch is free software: you can redistribute it and/or modify it under the terms
  *  of the GNU General Public License as published by the Free Software Found-

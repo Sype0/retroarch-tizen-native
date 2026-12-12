@@ -125,6 +125,22 @@ cores/build-core.sh snes9x out/
 RetroArch writes `logs/retroarch.log` in the app's data folder; early start-up messages go to
 `stderr.log` there and to dlog (`sdb dlog RetroArch:*`).
 
+## Credits
+
+This is a port, not a rewrite. Almost all of the code that runs is RetroArch and the libretro
+cores, by [the RetroArch contributors](https://github.com/libretro/RetroArch/graphs/contributors)
+and each core's authors. The build uses unmodified upstream sources with their full history;
+this repository only adds the Tizen layer.
+
+The Tizen files are adapted from existing RetroArch code, and keep its copyright notices:
+
+- `native/Makefile.tizen`: from `Makefile.webos`, RetroArch's LG webOS port (cscd98,
+  Davey-Hughes, Ningyuan Li, pstef and others)
+- `tizen_ctx.c`: from `android_ctx.c` (Hans-Kristian Arntzen, Daniel De Matteis)
+- `tizen_input.c`: from `linuxraw_input.c` (Hans-Kristian Arntzen, Daniel De Matteis,
+  Michael Lelli)
+- `tizen_joypad.c`: from `ps4_joypad.c` (Hans-Kristian Arntzen, Daniel De Matteis, CatalystG)
+
 ## License
 
 GPLv3, like RetroArch. The cores keep their own licenses.

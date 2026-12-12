@@ -1,4 +1,8 @@
 /*  RetroArch for Tizen - EGL context on the app's Wayland window
+ *  Copyright (C) 2010-2014 - Hans-Kristian Arntzen
+ *  Copyright (C) 2011-2017 - Daniel De Matteis
+ *
+ *  Adapted from RetroArch's gfx/drivers_context/android_ctx.c.
  *
  *  RetroArch is free software: you can redistribute it and/or modify it under the terms
  *  of the GNU General Public License as published by the Free Software Found-
