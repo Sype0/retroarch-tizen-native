@@ -83,11 +83,11 @@ Güncelle*). Paket küçük kalsın diye bunlar pakete konmadı.
 | Mavi / 2 | X / Y |
 | 1 / 3 | L / R |
 | CH+ / CH− | Durum kaydet / yükle |
-| Oynat/Duraklat | Duraklat |
+| Oynat/Duraklat | A (menüde geri, Geri ile aynı) |
 | ⏩ / ⏪ | İleri sar / geri sar (basılı tut) |
 
 Kumanda RetroArch'a *TV Remote* adlı bir gamepad olarak görünür; *Ayarlar → Giriş*'ten her
-kontrolcü gibi yeniden atanabilir. Menü, durum kaydet/yükle, duraklat, ileri/geri sarma klavye
+kontrolcü gibi yeniden atanabilir. Menü, durum kaydet/yükle, ileri/geri sarma klavye
 kısayollarıdır ve 1. oyuncu hangi cihaz olursa olsun çalışır. Gamepad takılırsa 1. oyuncu olur,
 kumanda ondan sonra gelir. Gamepad'in Guide tuşu menüyü açar. Çıkmak için menüden
 **RetroArch'tan Çık**.

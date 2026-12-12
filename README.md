@@ -97,12 +97,12 @@ Saves, states, screenshots and settings are kept in the app's data folder.
 | Blue / 2 | X / Y |
 | 1 / 3 | L / R |
 | CH+ / CH− | Save / load state |
-| Play/Pause | Pause |
+| Play/Pause | A (back in menus, same as Back) |
 | ⏩ / ⏪ | Fast forward / rewind (hold) |
 
 The remote shows up in RetroArch as a gamepad called *TV Remote*, so it can be rebound in
-*Settings → Input* like any controller. Menu, save/load state, pause, fast forward and rewind
-are keyboard hotkeys (F1, F2, F4, P, L, R) and work whichever device is player 1. A connected
+*Settings → Input* like any controller. Menu, save/load state, fast forward and rewind
+are keyboard hotkeys (F1, F2, F4, L, R) and work whichever device is player 1. A connected
 gamepad becomes player 1 and the remote comes after it. A gamepad's Guide button opens the menu. To leave, use
 **Quit RetroArch** in the menu.
 

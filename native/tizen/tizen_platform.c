@@ -116,7 +116,7 @@ static struct
  * (menu_swap_ok_cancel_buttons), the same as the bottom and right buttons of
  * a gamepad. Keys with a global job become the keyboard keys
  * RetroArch binds those hotkeys to by default, which work whatever device
- * is player 1: F1 = menu, F2/F4 = save/load state, p = pause,
+ * is player 1: F1 = menu, F2/F4 = save/load state,
  * l = fast forward (hold), r = rewind (hold). */
 struct tv_key { const char *name; int btn; uint16_t rk; };
 
@@ -129,6 +129,11 @@ static const struct tv_key tv_keys[] = {
    { "KP_Enter",          TIZEN_BTN_B,      0 },
    { "Select",            TIZEN_BTN_B,      0 },
    { "XF86Back",          TIZEN_BTN_A,      0 },
+   /* Second Back key: Play/Pause, for TVs where the Return key does not
+    * reach the app. */
+   { "XF86AudioPlay",     TIZEN_BTN_A,      0 },
+   { "XF86AudioPause",    TIZEN_BTN_A,      0 },
+   { "XF86PlayBack",      TIZEN_BTN_A,      0 },
    { "XF86Green",         TIZEN_BTN_START,  0 },
    { "XF86Yellow",        TIZEN_BTN_SELECT, 0 },
    { "XF86Blue",          TIZEN_BTN_X,      0 },
@@ -143,9 +148,6 @@ static const struct tv_key tv_keys[] = {
    { "XF86SysMenu",       -1, RETROK_F1 },
    { "XF86RaiseChannel",  -1, RETROK_F2 },
    { "XF86LowerChannel",  -1, RETROK_F4 },
-   { "XF86AudioPlay",     -1, RETROK_p },
-   { "XF86AudioPause",    -1, RETROK_p },
-   { "XF86PlayBack",      -1, RETROK_p },
    { "XF86AudioForward",  -1, RETROK_l },
    { "XF86AudioRewind",   -1, RETROK_r },
 };
