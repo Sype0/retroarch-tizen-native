@@ -90,8 +90,8 @@ Saves, states, screenshots and settings are kept in the app's data folder.
 | Key | Action |
 | --- | --- |
 | Arrow keys | D-Pad |
-| OK | A (confirm in menus) |
-| Back | B (back in menus) |
+| OK | B (confirm in menus) |
+| Back | A (back in menus) |
 | Red / 0 / Info / Tools | RetroArch menu |
 | Green / Yellow | Start / Select |
 | Blue / 2 | X / Y |

@@ -111,8 +111,10 @@ static struct
 /* ------------------------------------------------------------------ */
 
 /* The remote shows up in RetroArch as a gamepad ("Tizen Remote", see
- * res/autoconfig/tizen/Tizen_Remote.cfg), so OK is A and Back is B both in
- * the menu and in games. Keys with a global job become the keyboard keys
+ * res/autoconfig/tizen/Tizen_Remote.cfg). OK is RetroPad B and Back is
+ * RetroPad A: RetroArch's menu confirms with B and cancels with A by default
+ * (menu_swap_ok_cancel_buttons), the same as the bottom and right buttons of
+ * a gamepad. Keys with a global job become the keyboard keys
  * RetroArch binds those hotkeys to by default, which work whatever device
  * is player 1: F1 = menu, F2/F4 = save/load state, p = pause,
  * l = fast forward (hold), r = rewind (hold). */
@@ -123,10 +125,10 @@ static const struct tv_key tv_keys[] = {
    { "Down",              TIZEN_BTN_DOWN,   0 },
    { "Left",              TIZEN_BTN_LEFT,   0 },
    { "Right",             TIZEN_BTN_RIGHT,  0 },
-   { "Return",            TIZEN_BTN_A,      0 },
-   { "KP_Enter",          TIZEN_BTN_A,      0 },
-   { "Select",            TIZEN_BTN_A,      0 },
-   { "XF86Back",          TIZEN_BTN_B,      0 },
+   { "Return",            TIZEN_BTN_B,      0 },
+   { "KP_Enter",          TIZEN_BTN_B,      0 },
+   { "Select",            TIZEN_BTN_B,      0 },
+   { "XF86Back",          TIZEN_BTN_A,      0 },
    { "XF86Green",         TIZEN_BTN_START,  0 },
    { "XF86Yellow",        TIZEN_BTN_SELECT, 0 },
    { "XF86Blue",          TIZEN_BTN_X,      0 },

@@ -76,8 +76,8 @@ Güncelle*). Paket küçük kalsın diye bunlar pakete konmadı.
 | Tuş | İşlev |
 | --- | --- |
 | Yön tuşları | D-Pad |
-| OK | A (menüde onay) |
-| Geri | B (menüde geri) |
+| OK | B (menüde onay) |
+| Geri | A (menüde geri) |
 | Kırmızı / 0 / Info / Tools | RetroArch menüsü |
 | Yeşil / Sarı | Start / Select |
 | Mavi / 2 | X / Y |
