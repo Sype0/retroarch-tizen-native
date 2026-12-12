@@ -129,11 +129,13 @@ static const struct tv_key tv_keys[] = {
    { "KP_Enter",          TIZEN_BTN_B,      0 },
    { "Select",            TIZEN_BTN_B,      0 },
    { "XF86Back",          TIZEN_BTN_A,      0 },
-   /* Second Back key: Play/Pause, for TVs where the Return key does not
-    * reach the app. */
-   { "XF86AudioPlay",     TIZEN_BTN_A,      0 },
+   /* Second Back key: Pause, for TVs where the Return key does not reach
+    * the app. The single Play/Pause key of the smart remote counts as
+    * Pause. */
    { "XF86AudioPause",    TIZEN_BTN_A,      0 },
    { "XF86PlayBack",      TIZEN_BTN_A,      0 },
+   /* Start: Play, next to Pause, and Green for remotes without it. */
+   { "XF86AudioPlay",     TIZEN_BTN_START,  0 },
    { "XF86Green",         TIZEN_BTN_START,  0 },
    { "XF86Yellow",        TIZEN_BTN_SELECT, 0 },
    { "XF86Blue",          TIZEN_BTN_X,      0 },

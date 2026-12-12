@@ -79,11 +79,12 @@ Güncelle*). Paket küçük kalsın diye bunlar pakete konmadı.
 | OK | B (menüde onay) |
 | Geri | A (menüde geri) |
 | Kırmızı / 0 / Info / Tools | RetroArch menüsü |
-| Yeşil / Sarı | Start / Select |
+| Oynat / Yeşil | Start |
+| Sarı | Select |
 | Mavi / 2 | X / Y |
 | 1 / 3 | L / R |
 | CH+ / CH− | Durum kaydet / yükle |
-| Oynat/Duraklat | A (menüde geri, Geri ile aynı) |
+| Duraklat (veya tek Oynat/Duraklat tuşu) | A (menüde geri, Geri ile aynı) |
 | ⏩ / ⏪ | İleri sar / geri sar (basılı tut) |
 
 Kumanda RetroArch'a *TV Remote* adlı bir gamepad olarak görünür; *Ayarlar → Giriş*'ten her

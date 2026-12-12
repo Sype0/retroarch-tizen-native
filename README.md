@@ -93,11 +93,12 @@ Saves, states, screenshots and settings are kept in the app's data folder.
 | OK | B (confirm in menus) |
 | Back | A (back in menus) |
 | Red / 0 / Info / Tools | RetroArch menu |
-| Green / Yellow | Start / Select |
+| Play / Green | Start |
+| Yellow | Select |
 | Blue / 2 | X / Y |
 | 1 / 3 | L / R |
 | CH+ / CH− | Save / load state |
-| Play/Pause | A (back in menus, same as Back) |
+| Pause (or the single Play/Pause key) | A (back in menus, same as Back) |
 | ⏩ / ⏪ | Fast forward / rewind (hold) |
 
 The remote shows up in RetroArch as a gamepad called *TV Remote*, so it can be rebound in
