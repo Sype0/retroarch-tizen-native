@@ -86,8 +86,10 @@ Güncelle*). Paket küçük kalsın diye bunlar pakete konmadı.
 | Oynat/Duraklat | Duraklat |
 | ⏩ / ⏪ | İleri sar / geri sar (basılı tut) |
 
-Kumanda tuşları RetroArch'ın varsayılan klavye tuşlarına çevrilir; *Ayarlar → Giriş*'ten PC'deki
-gibi değiştirebilirsiniz. Gamepad'in Guide tuşu menüyü açar. Çıkmak için menüden
+Kumanda RetroArch'a *TV Remote* adlı bir gamepad olarak görünür; *Ayarlar → Giriş*'ten her
+kontrolcü gibi yeniden atanabilir. Menü, durum kaydet/yükle, duraklat, ileri/geri sarma klavye
+kısayollarıdır ve 1. oyuncu hangi cihaz olursa olsun çalışır. Gamepad takılırsa 1. oyuncu olur,
+kumanda ondan sonra gelir. Gamepad'in Guide tuşu menüyü açar. Çıkmak için menüden
 **RetroArch'tan Çık**.
 
 ## Kayıtlar (log)

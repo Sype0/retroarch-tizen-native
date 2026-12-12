@@ -20,7 +20,9 @@
 extern "C" {
 #endif
 
-#define TIZEN_MAX_PADS   4
+/* Ports seen by RetroArch: the real gamepads first, then the TV remote. */
+#define TIZEN_MAX_REAL_PADS 4
+#define TIZEN_MAX_PADS      (TIZEN_MAX_REAL_PADS + 1)
 #define TIZEN_PAD_AXES   4
 
 /* Joypad button numbers reported by the tizen joypad driver. They follow
@@ -77,8 +79,9 @@ bool  tizen_platform_quit_requested(void);
 /* Pops one key event; false when the queue is empty. */
 bool  tizen_platform_pop_key(tizen_key_event_t *ev);
 
-/* Copies the pad states. Returns a bitmask of pads whose connection state
- * changed since the last call. */
+/* Copies the pad states, gamepads first and the TV remote ("Tizen Remote")
+ * after them. Returns a bitmask of ports whose device changed since the
+ * last call. */
 unsigned tizen_platform_get_pads(tizen_pad_state_t pads[TIZEN_MAX_PADS]);
 
 /* Directory with the bundled native libraries (cores live there too). */

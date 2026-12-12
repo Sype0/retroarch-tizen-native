@@ -89,8 +89,8 @@ static struct
    unsigned           keyq_head;
    unsigned           keyq_tail;
 
-   tizen_pad_state_t  pads[TIZEN_MAX_PADS];
-   unsigned           pads_changed;
+   tizen_pad_state_t  pads[TIZEN_MAX_REAL_PADS];
+   uint32_t           remote_buttons;
 
    Ecore_Event_Handler *handlers[8];
    pthread_t          thread;
@@ -110,39 +110,42 @@ static struct
 /* Remote control keys                                                 */
 /* ------------------------------------------------------------------ */
 
-/* The remote's keys are turned into the keyboard keys RetroArch binds by
- * default, so the stock configuration works without remapping:
- *   x = A, z = B, s = X, a = Y, q = L, w = R, Enter = Start,
- *   Right Shift = Select, F1 = menu, F2/F4 = save/load state,
- *   p = pause, l = fast forward (hold), r = rewind (hold). */
-struct tv_key { const char *name; uint16_t rk; };
+/* The remote shows up in RetroArch as a gamepad ("Tizen Remote", see
+ * res/autoconfig/tizen/Tizen_Remote.cfg), so OK is A and Back is B both in
+ * the menu and in games. Keys with a global job become the keyboard keys
+ * RetroArch binds those hotkeys to by default, which work whatever device
+ * is player 1: F1 = menu, F2/F4 = save/load state, p = pause,
+ * l = fast forward (hold), r = rewind (hold). */
+struct tv_key { const char *name; int btn; uint16_t rk; };
 
 static const struct tv_key tv_keys[] = {
-   { "Return",            RETROK_x },
-   { "KP_Enter",          RETROK_x },
-   { "XF86Back",          RETROK_z },
-   { "BackSpace",         RETROK_z },
-   { "XF86Red",           RETROK_F1 },
-   { "0",                 RETROK_F1 },
-   { "XF86Green",         RETROK_RETURN },
-   { "XF86Yellow",        RETROK_RSHIFT },
-   { "XF86Blue",          RETROK_s },
-   { "1",                 RETROK_q },
-   { "2",                 RETROK_a },
-   { "3",                 RETROK_w },
-   { "XF86RaiseChannel",  RETROK_F2 },
-   { "XF86LowerChannel",  RETROK_F4 },
-   { "XF86AudioPlay",     RETROK_p },
-   { "XF86AudioPause",    RETROK_p },
-   { "XF86PlayBack",      RETROK_p },
-   { "XF86AudioForward",  RETROK_l },
-   { "XF86AudioRewind",   RETROK_r },
-   { "XF86Info",          RETROK_F1 },
-   { "XF86SysMenu",       RETROK_F1 },
-   { "Up",                RETROK_UP },
-   { "Down",              RETROK_DOWN },
-   { "Left",              RETROK_LEFT },
-   { "Right",             RETROK_RIGHT },
+   { "Up",                TIZEN_BTN_UP,     0 },
+   { "Down",              TIZEN_BTN_DOWN,   0 },
+   { "Left",              TIZEN_BTN_LEFT,   0 },
+   { "Right",             TIZEN_BTN_RIGHT,  0 },
+   { "Return",            TIZEN_BTN_A,      0 },
+   { "KP_Enter",          TIZEN_BTN_A,      0 },
+   { "Select",            TIZEN_BTN_A,      0 },
+   { "XF86Back",          TIZEN_BTN_B,      0 },
+   { "XF86Green",         TIZEN_BTN_START,  0 },
+   { "XF86Yellow",        TIZEN_BTN_SELECT, 0 },
+   { "XF86Blue",          TIZEN_BTN_X,      0 },
+   { "2",                 TIZEN_BTN_Y,      0 },
+   { "1",                 TIZEN_BTN_L,      0 },
+   { "3",                 TIZEN_BTN_R,      0 },
+   { "4",                 TIZEN_BTN_L2,     0 },
+   { "6",                 TIZEN_BTN_R2,     0 },
+   { "XF86Red",           -1, RETROK_F1 },
+   { "0",                 -1, RETROK_F1 },
+   { "XF86Info",          -1, RETROK_F1 },
+   { "XF86SysMenu",       -1, RETROK_F1 },
+   { "XF86RaiseChannel",  -1, RETROK_F2 },
+   { "XF86LowerChannel",  -1, RETROK_F4 },
+   { "XF86AudioPlay",     -1, RETROK_p },
+   { "XF86AudioPause",    -1, RETROK_p },
+   { "XF86PlayBack",      -1, RETROK_p },
+   { "XF86AudioForward",  -1, RETROK_l },
+   { "XF86AudioRewind",   -1, RETROK_r },
 };
 
 /* Keys a TV app has to grab to receive them at all. */
@@ -155,15 +158,15 @@ static const char *grab_keys[] = {
    "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "minus",
 };
 
-static uint16_t tv_key_lookup(const char *keyname)
+static const struct tv_key *tv_key_lookup(const char *keyname)
 {
    unsigned i;
    if (!keyname)
-      return 0;
+      return NULL;
    for (i = 0; i < sizeof(tv_keys) / sizeof(tv_keys[0]); i++)
       if (!strcmp(tv_keys[i].name, keyname))
-         return tv_keys[i].rk;
-   return 0;
+         return &tv_keys[i];
+   return NULL;
 }
 
 static uint32_t utf8_first(const char *s)
@@ -196,19 +199,29 @@ static void push_key(const tizen_key_event_t *ev)
    pthread_mutex_unlock(&g_tz.lock);
 }
 
+static void set_bit(uint32_t *v, int bit, bool on);
+
 static Eina_Bool on_key(void *data, int type, void *event)
 {
    const Ecore_Event_Key *k = (const Ecore_Event_Key*)event;
+   const struct tv_key *tv  = tv_key_lookup(k->keyname);
+   bool pressed             = (type == ECORE_EVENT_KEY_DOWN);
    tizen_key_event_t ev;
-   bool tv_key;
+
+   if (tv && tv->btn >= 0)
+   {
+      pthread_mutex_lock(&g_tz.lock);
+      set_bit(&g_tz.remote_buttons, tv->btn, pressed);
+      pthread_mutex_unlock(&g_tz.lock);
+      return ECORE_CALLBACK_PASS_ON;
+   }
 
    memset(&ev, 0, sizeof(ev));
-   ev.pressed    = (type == ECORE_EVENT_KEY_DOWN);
-   ev.rk         = tv_key_lookup(k->keyname);
-   tv_key        = ev.rk != 0;
+   ev.pressed    = pressed;
+   ev.rk         = tv ? tv->rk : 0;
    ev.linux_code = k->keycode >= 8 ? (uint16_t)(k->keycode - 8) : 0;
    ev.mod        = (uint16_t)(k->modifiers & 0x0f); /* same bits as RETROKMOD */
-   if (!tv_key && ev.pressed)
+   if (!tv && pressed)
       ev.utf32   = utf8_first(k->string);
 
    push_key(&ev);
@@ -259,7 +272,7 @@ static Eina_Bool on_joystick(void *data, int type, void *event)
    const Ecore_Event_Joystick *j = (const Ecore_Event_Joystick*)event;
    tizen_pad_state_t *p;
 
-   if (j->index >= TIZEN_MAX_PADS)
+   if (j->index >= TIZEN_MAX_REAL_PADS)
       return ECORE_CALLBACK_PASS_ON;
 
    pthread_mutex_lock(&g_tz.lock);
@@ -270,11 +283,9 @@ static Eina_Bool on_joystick(void *data, int type, void *event)
       case ECORE_EVENT_JOYSTICK_EVENT_TYPE_CONNECTED:
          p->connected = true;
          snprintf(p->name, sizeof(p->name), "Tizen Gamepad");
-         g_tz.pads_changed |= 1u << j->index;
          break;
       case ECORE_EVENT_JOYSTICK_EVENT_TYPE_DISCONNECTED:
          memset(p, 0, sizeof(*p));
-         g_tz.pads_changed |= 1u << j->index;
          break;
       case ECORE_EVENT_JOYSTICK_EVENT_TYPE_BUTTON:
       {
@@ -285,8 +296,7 @@ static Eina_Bool on_joystick(void *data, int type, void *event)
              * as the connection. */
             p->connected = true;
             snprintf(p->name, sizeof(p->name), "Tizen Gamepad");
-            g_tz.pads_changed |= 1u << j->index;
-         }
+            }
          if (b >= 0)
             set_bit(&p->buttons, b, j->button.value > 0.5);
          break;
@@ -296,8 +306,7 @@ static Eina_Bool on_joystick(void *data, int type, void *event)
          {
             p->connected = true;
             snprintf(p->name, sizeof(p->name), "Tizen Gamepad");
-            g_tz.pads_changed |= 1u << j->index;
-         }
+            }
          switch (j->axis.index)
          {
             case ECORE_EVENT_JOYSTICK_AXIS_HAT_X:
@@ -394,12 +403,36 @@ bool tizen_platform_pop_key(tizen_key_event_t *ev)
 
 unsigned tizen_platform_get_pads(tizen_pad_state_t pads[TIZEN_MAX_PADS])
 {
-   unsigned changed;
+   /* Which device each port showed last time: -2 none, -1 remote, n pad n. */
+   static int last_src[TIZEN_MAX_PADS] = { -2, -2, -2, -2, -2 };
+   unsigned i, port = 0, changed = 0;
+   int src[TIZEN_MAX_PADS];
+
+   memset(pads, 0, sizeof(tizen_pad_state_t) * TIZEN_MAX_PADS);
+   for (i = 0; i < TIZEN_MAX_PADS; i++)
+      src[i] = -2;
+
    pthread_mutex_lock(&g_tz.lock);
-   memcpy(pads, g_tz.pads, sizeof(g_tz.pads));
-   changed           = g_tz.pads_changed;
-   g_tz.pads_changed = 0;
+   for (i = 0; i < TIZEN_MAX_REAL_PADS; i++)
+   {
+      if (!g_tz.pads[i].connected)
+         continue;
+      pads[port] = g_tz.pads[i];
+      src[port]  = (int)i;
+      port++;
+   }
+   pads[port].connected = true;
+   pads[port].buttons   = g_tz.remote_buttons;
+   snprintf(pads[port].name, sizeof(pads[port].name), "Tizen Remote");
+   src[port]            = -1;
    pthread_mutex_unlock(&g_tz.lock);
+
+   for (i = 0; i < TIZEN_MAX_PADS; i++)
+   {
+      if (src[i] != last_src[i])
+         changed |= 1u << i;
+      last_src[i] = src[i];
+   }
    return changed;
 }
 
@@ -489,6 +522,8 @@ static bool write_tizen_config(void)
    fprintf(f, "recording_output_directory = \"%s/recordings\"\n", d);
    /* Cores are built for Tizen and shipped in the package: the buildbot's
     * Linux cores use a different float ABI and would not load. */
+   /* The remote comes after any gamepad, so let every port drive the menu. */
+   fprintf(f, "all_users_control_menu = \"true\"\n");
    fprintf(f, "menu_show_core_updater = \"false\"\n");
    fprintf(f, "core_updater_buildbot_cores_url = \"\"\n");
    fclose(f);

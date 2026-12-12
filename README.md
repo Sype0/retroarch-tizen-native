@@ -100,8 +100,10 @@ Saves, states, screenshots and settings are kept in the app's data folder.
 | Play/Pause | Pause |
 | ⏩ / ⏪ | Fast forward / rewind (hold) |
 
-The remote keys are turned into the keyboard keys RetroArch binds by default, so you can rebind
-them in *Settings → Input* like on a PC. A gamepad's Guide button opens the menu. To leave, use
+The remote shows up in RetroArch as a gamepad called *TV Remote*, so it can be rebound in
+*Settings → Input* like any controller. Menu, save/load state, pause, fast forward and rewind
+are keyboard hotkeys (F1, F2, F4, P, L, R) and work whichever device is player 1. A connected
+gamepad becomes player 1 and the remote comes after it. A gamepad's Guide button opens the menu. To leave, use
 **Quit RetroArch** in the menu.
 
 ## Building
