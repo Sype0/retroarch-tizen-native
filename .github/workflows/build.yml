@@ -142,22 +142,17 @@ jobs:
       - name: RetroArch assets
         run: |
           mkdir -p app/res /tmp/dl
-          for z in assets info shaders_glsl database-rdb overlays; do
+          # Shaders, overlays and databases are not shipped (~240 MB): the
+          # Online Updater downloads them into the app's data folder.
+          for z in assets info; do
             curl -fsSL --retry 3 -o "/tmp/dl/$z.zip" "$ASSETS/$z.zip"
           done
           # menu themes, fonts and sounds; skip other platforms' extras
           unzip -q /tmp/dl/assets.zip -d app/res/assets \
             -x 'ctr/*' 'nxrgui/*' 'switch/*' 'wallpapers/*' 'devtools/*' 'src/*' 'scripts/*' 'Automatic/*'
           unzip -q /tmp/dl/info.zip -d app/res/info
-          unzip -q /tmp/dl/shaders_glsl.zip -d app/res/shaders
-          unzip -q /tmp/dl/database-rdb.zip -d app/res/database
-          unzip -q /tmp/dl/overlays.zip -d app/res/overlays
           mkdir -p app/res/autoconfig/tizen
           cp native/autoconfig/*.cfg app/res/autoconfig/tizen/
-          # RetroArch looks for rdb files in <content_database_path>/
-          if [ -d app/res/database/rdb ]; then :; else
-            mkdir -p app/res/database/rdb && mv app/res/database/*.rdb app/res/database/rdb/ 2>/dev/null || true
-          fi
           du -sh app/res/*
 
       - name: Icon and manifest

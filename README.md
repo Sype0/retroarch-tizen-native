@@ -80,6 +80,9 @@ the DUIDs it was made for.
 
 ROMs are read from USB drives: in the menu, **Load Content** starts in `/opt/media`, where the TV
 mounts them (`USBDriveA1`, …). **Import Content → Scan Directory** builds playlists from them.
+Run **Online Updater → Update Databases** once before scanning; shaders and overlays are
+downloaded the same way (*Update GLSL Shaders*, *Update Overlays*). They are not in the package
+to keep it small.
 Saves, states, screenshots and settings are kept in the app's data folder.
 
 ## Remote control

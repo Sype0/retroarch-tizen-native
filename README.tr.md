@@ -67,6 +67,9 @@ Tizen 4.0 (2018) TV'ler eski Wayland kütüphanesini kullandığı için henüz 
 
 ROM'lar USB bellekten okunur: menüde **İçerik Yükle** `/opt/media`'da açılır, TV bellekleri oraya
 bağlar (`USBDriveA1`, …). **İçerik İçe Aktar → Dizin Tara** bunlardan oynatma listesi yapar.
+Taramadan önce bir kez **Çevrimiçi Güncelleyici → Veritabanlarını Güncelle**'yi çalıştırın;
+shader ve overlay'ler de aynı yerden indirilir (*GLSL Shader'larını Güncelle*, *Overlay'leri
+Güncelle*). Paket küçük kalsın diye bunlar pakete konmadı.
 
 ## Kumanda
 

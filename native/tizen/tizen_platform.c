@@ -441,7 +441,7 @@ static bool write_tizen_config(void)
    static const char *dirs[] = {
       "saves", "states", "system", "screenshots", "playlists", "downloads",
       "thumbnails", "remaps", "config", "logs", "cheats", "database",
-      "cache", "recordings",
+      "cache", "recordings", "shaders", "overlays", "database/rdb",
    };
    unsigned i;
 
@@ -469,9 +469,10 @@ static bool write_tizen_config(void)
    fprintf(f, "libretro_info_path = \"%s/info\"\n", r);
    fprintf(f, "assets_directory = \"%s/assets\"\n", r);
    fprintf(f, "joypad_autoconfig_dir = \"%s/autoconfig\"\n", r);
-   fprintf(f, "video_shader_dir = \"%s/shaders\"\n", r);
-   fprintf(f, "overlay_directory = \"%s/overlays\"\n", r);
-   fprintf(f, "content_database_path = \"%s/database/rdb\"\n", r);
+   /* Not shipped (too big): filled by Online Updater, so they are writable. */
+   fprintf(f, "video_shader_dir = \"%s/shaders\"\n", d);
+   fprintf(f, "overlay_directory = \"%s/overlays\"\n", d);
+   fprintf(f, "content_database_path = \"%s/database/rdb\"\n", d);
    fprintf(f, "system_directory = \"%s/system\"\n", d);
    fprintf(f, "savefile_directory = \"%s/saves\"\n", d);
    fprintf(f, "savestate_directory = \"%s/states\"\n", d);
